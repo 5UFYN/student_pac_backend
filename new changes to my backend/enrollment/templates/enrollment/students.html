@@ -1,0 +1,23 @@
+<h1>Students</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Add Student</button>
+</form>
+
+<table border="1">
+    <tr>
+        <th>ID</th><th>Name</th><th>Email</th><th>PAC</th>
+    </tr>
+    {% for s in students %}
+    <tr>
+        <td>{{ s.student_id }}</td>
+        <td>{{ s.first_name }} {{ s.last_name }}</td>
+        <td>{{ s.email }}</td>
+        <td>{{ s.pac_name }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<a href="{% url 'enrollment:home' %}">Back</a>
